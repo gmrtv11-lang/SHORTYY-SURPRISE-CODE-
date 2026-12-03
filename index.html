@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Jost:wght@400;600&family=Montserrat:wght@500;600;800&family=Playfair+Display:ital,wght@1,600;1,700&family=Shadows+Into+Light&family=Space+Mono:wght@700&family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- background ng gabi (flower at congrats screens) -->
+  <div id="stars" aria-hidden="true"></div>
+  <div class="haze" aria-hidden="true"></div>
+
+  <!-- 0) ARCHERY GAME (unang screen): barilin ang sobre -> "Congratulation! Want a Flower?" -> YES -> Continue -> flowers -->
+  <section id="s-game" class="screen active">
+    <div class="fx" aria-hidden="true">
+      <div class="fx__aurora"></div>
+      <div class="fx__vignette"></div>
+      <div class="fx__grain"></div>
+    </div>
+
+    <div class="rain" id="rain" aria-hidden="true"></div>
+
+    <main class="scene">
+      <div class="confetti" id="lvConfetti" aria-hidden="true"></div>
+
+      <div class="stage stage--aim" id="aimStage" tabindex="0" role="application"
+           aria-label="Aim and shoot Cupid's arrow at the letter to open it. Press space to shoot.">
+
+        <div class="target" id="target">
+          <div class="envelope" aria-hidden="true">
+            <span class="envelope__flap"></span>
+            <span class="heart envelope__seal"></span>
+          </div>
+          <p class="target__label">
+            <span class="heart heart--inline"></span>
+            A Little Surprise
+            <span class="heart heart--inline"></span>
+          </p>
+        </div>
+
+        <div class="arrow" id="arrow" aria-hidden="true"></div>
+
+        <div class="archer" id="archer" aria-hidden="true">
+          <div class="bow" id="bow"></div>
+          <span class="nock" id="nock"></span>
+        </div>
+
+        <p class="hint" id="hint">
+          <span id="hintText">Aim &amp; release to shoot Cupid&rsquo;s arrow</span>
+          <span class="heart heart--inline"></span>
+        </p>
+      </div>
+
+      <section class="window" id="lvWindow" aria-hidden="true">
+        <header class="titlebar">
+          <span class="titlebar__name">LOVE</span>
+          <span class="titlebar__btns">
+            <button class="winbtn" type="button" aria-label="Minimize" tabindex="-1">&#95;</button>
+            <button class="winbtn" type="button" aria-label="Maximize" tabindex="-1">&#9633;</button>
+            <button class="winbtn winbtn--x" type="button" id="closeBtn" aria-label="Close letter">&#10005;</button>
+          </span>
+        </header>
+
+        <div class="heartrow" aria-hidden="true">
+          <span class="heart"></span><span class="hdot"></span>
+          <span class="heart"></span><span class="hdot"></span>
+          <span class="heart"></span>
+        </div>
+
+        <div class="content" id="content">
+          <h1 class="title" id="title">Congratulation! Want a Flower?</h1>
+          <canvas class="cat" id="cat" width="16" height="16" aria-label="A little cat holding a heart" role="img"></canvas>
+          <div class="buttons" id="buttons">
+            <button class="btn btn--yes" type="button" id="yesBtn">YES</button>
+            <button class="btn btn--no"  type="button" id="noBtn">NO</button>
+          </div>
+          <p class="final" id="final" hidden>
+            <span class="heart heart--inline"></span>
+          </p>
+          <button class="btn btn--continue" type="button" id="lvContinue" hidden>CONTINUE</button>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- 1) FLOWER INTRO (puso -> ASCII lilies -> Continue) -->
+  <section id="s-flower" class="screen">
+  <!-- =====================================================
+       NIGHT BACKGROUND
+  ====================================================== -->
+
+  <div class="night">
+
+      <div class="stars" id="nightStars"></div>
+
+      <div class="horizon"></div>
+
+      <div class="moon"></div>
+
+  </div>
+
+
+  <!-- =====================================================
+       INTRO
+  ====================================================== -->
+
+  <section
+      class="intro"
+      id="intro">
+
+      <div class="tap-text">
+          TAP TO OPEN
+      </div>
+
+      <button
+          class="heart-button"
+          id="heartButton"
+          aria-label="Open flowers">
+
+          <span class="heart"></span>
+
+      </button>
+
+  </section>
+
+
+  <!-- =====================================================
+       BOUQUET SCENE
+  ====================================================== -->
+
+  <section
+      class="bouquet-scene"
+      id="bouquetScene">
+
+
+      <!-- TITLE -->
+
+      <div class="flowers-title">
+          Flowers For You
+      </div>
+
+
+      <!-- =================================================
+           ASCII LILIES (bouquet.js)
+      ================================================== -->
+
+      <div class="ascii-wrap" id="asciiWrap">
+          <canvas id="screen" aria-label="Bouquet of pink lilies"></canvas>
+      </div>
+
+  </section>
+
+  <button class="continue-btn" data-next="s-bouquet">Continue</button>
+  </section>
+
+  <!-- 1.5) UMIIKOT NA 3D ASCII BOUQUET (bouquet3d.js) -->
+  <section id="s-bouquet" class="screen">
+    <div class="b3d">
+      <div class="b3d-view">
+        <canvas id="b3dCanvas" role="img" aria-label="Rotating flower bouquet"></canvas>
+      </div>
+      <p class="b3d-message" id="b3dMessage" aria-label="flowers for you ♥"></p>
+    </div>
+    <button class="continue-btn" data-next="s-congrats">Continue</button>
+  </section>
+
+  <!-- 2) CONGRATULATION -->
+  <section id="s-congrats" class="screen">
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="congrats">
+      <svg class="c-cap" viewBox="0 0 120 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff8cc6" /><stop offset="1" stop-color="#d9367f" />
+          </linearGradient>
+          <linearGradient id="capBase" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b52a6e" /><stop offset="1" stop-color="#7d1a4c" />
+          </linearGradient>
+        </defs>
+        <path d="M28 50V70C28 80 92 80 92 70V50L60 64Z" fill="url(#capBase)" />
+        <path d="M60 8L118 34L60 60L2 34Z" fill="url(#capTop)" stroke="#ffc2e1" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round" />
+        <path d="M60 34L108 40" fill="none" stroke="#f5c542" stroke-width="2.6" stroke-linecap="round" />
+        <g class="tassel">
+          <path d="M108 40V70" fill="none" stroke="#f5c542" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M103 68h10l3 18h-16z" fill="#f5c542" />
+        </g>
+        <circle cx="60" cy="34" r="4" fill="#f5c542" />
+      </svg>
+      <h2 class="c-line" id="c-line1"></h2>
+      <h2 class="c-line" id="c-line2"></h2>
+      <p class="c-sub">My Future Teacher</p>
+    </div>
+    <button class="continue-btn" data-next="s-letter">Continue</button>
+  </section>
+
+  <!-- 3) ENVELOPE / LETTER -->
+  <section id="s-letter" class="screen">
+    <div class="env-stage" id="env-stage">
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-flap"></div>
+
+      <div class="env-letter" id="env-letter">
+        <div class="letter-head">TO: MY LOVE <span>♥</span></div>
+        <div class="letter-body">
+          <p>My Love,</p>
+          <p>Every moment with you feels like a chapter in the most beautiful story of my life. Your smile has a way of melting my heart in just one look from you, and everything suddenly feels okay.</p>
+          <p>Thank you for everything, love. For all the little things you’ve given me, for every effort you’ve done for me, and for the love you’ve shown me. It’s only with you that I’ve felt what true love really is. Before you, I didn’t know what it meant, but the moment you came into my life, I finally understood. And for that, I’ll always be grateful.</p>
+          <p>Happy Monthsary, love. I love you so much more than words can ever explain. Always remember, my heart belongs only to you. Mwaaaa.</p>
+          <p class="sign">Forever yours,<br />[UnliiKyleeee]</p>
+        </div>
+      </div>
+
+      <div class="env-front env-left"></div>
+      <div class="env-front env-right"></div>
+      <div class="env-front env-bottom"></div>
+      <div class="env-seal">♥</div>
+    </div>
+    <p class="env-hint" id="env-hint">Swipe up ↑ to open</p>
+  </div>
+    <button class="back-btn" id="back-btn" aria-label="Back">↩ Back</button>
+  </section>
+
+  <script src="bouquet.js"></script>
+  <script src="bouquet3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
